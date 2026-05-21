@@ -1,0 +1,13 @@
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        HashMap<Integer,Integer> li=new HashMap<>();
+        int complemento=0,i;
+        for (i=0; i<nums.length; i++){
+            complemento= target-nums[i];
+            if(li.containsKey(complemento))
+                return new int[]{li.get(complemento), i};
+            li.put(nums[i], i);
+        }
+        throw new IllegalArgumentException("sinsolucion");
+    }
+}
